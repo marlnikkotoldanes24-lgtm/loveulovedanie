@@ -1,0 +1,14 @@
+{
+  "puzzles": [
+    { "id": "picture-01", "title": "Picture 1", "file": "picture-01.png" },
+    { "id": "picture-02", "title": "Picture 2", "file": "picture-02.png" },
+    { "id": "picture-03", "title": "Picture 3", "file": "picture-03.jpg" },
+    { "id": "picture-04", "title": "Picture 4", "file": "picture-04.jpg" },
+    { "id": "picture-05", "title": "Picture 5", "file": "picture-05.jpg" },
+    { "id": "picture-06", "title": "Picture 6", "file": "picture-06.jpg" },
+    { "id": "picture-07", "title": "Picture 7", "file": "picture-07.png" },
+    { "id": "picture-08", "title": "Picture 8", "file": "picture-08.png" },
+    { "id": "picture-09", "title": "Picture 9", "file": "picture-09.png" },
+    { "id": "picture-10", "title": "Picture 10", "file": "picture-10.png" }
+  ]
+}

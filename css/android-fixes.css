@@ -1,0 +1,27 @@
+/* ==========================================================================
+   Android app polish ("love u danie"), loaded LAST on every page.
+   Original game CSS is untouched; everything Android-specific lives here.
+   ========================================================================== */
+
+/* Stop Android from auto-inflating text sizes */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+/* No 300ms tap delay / double-tap-zoom on buttons, links and dropdowns.
+   (Low specificity on purpose: games that set touch-action: none keep it.) */
+a, button, select, label, summary { touch-action: manipulation; }
+
+/* Don't pop the Android "copy / select" menu when long-pressing game UI */
+body:not(.allow-select) { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+input, textarea, select { -webkit-user-select: text; user-select: text; }
+
+/* The floating ♫ music button (bottom-right) used to sit on top of the last
+   button/piece on a page. Leave room underneath so you can scroll past it. */
+body:not(.no-music-pad) { padding-bottom: 76px; }
+
+/* Make small controls comfortably tappable (Android guideline is ~44px) */
+.profile-pill select { min-height: 40px; padding-top: 6px; padding-bottom: 6px; }
+
+/* Smaller title on narrow phones so "Danie's Arcade" isn't cut off */
+@media (max-width: 380px) {
+  .top-bar-title { font-size: 1.05rem; letter-spacing: 0; }
+}

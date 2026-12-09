@@ -1,0 +1,57 @@
+/* ==========================================================================
+   DANIE'S ARCADE - Cake Bakery Stylesheet (css/cake.css)
+   ========================================================================== */
+.ck-container { max-width: 560px; padding-top: 12px; padding-bottom: 28px; display: flex; flex-direction: column; gap: 12px; }
+
+.ck-head { text-align: center; }
+.ck-order { margin-top: 8px; padding: 6px 10px; font-size: 0.82rem; font-weight: 600; color: var(--ink); background: var(--cream); border: 2px solid var(--ink); text-align: left; }
+.ck-order:empty { display: none; }
+
+.ck-stage { border: var(--border-style); box-shadow: var(--shadow-md); background: var(--ink); line-height: 0; touch-action: none; }
+#ck-canvas { width: 100%; height: auto; aspect-ratio: 160 / 130; image-rendering: pixelated; image-rendering: crisp-edges; touch-action: none; }
+
+.ck-panel { background: var(--cream); border: var(--border-style); box-shadow: var(--shadow-md); padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.ck-note { font-size: 0.92rem; font-weight: 600; color: var(--ink-soft); }
+.ck-label { font-family: var(--font-display); font-size: 1rem; color: var(--lilac-dark); margin-bottom: 4px; }
+
+.ck-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 6px; }
+.ck-chip { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 34px; padding: 4px 6px; font-family: var(--font-display); font-size: 0.88rem; font-weight: 700; color: var(--ink); background: var(--cream-dark); border: 2px solid var(--ink); cursor: pointer; text-align: center; }
+.ck-chip:hover { background: #fffaf0; }
+.ck-chip[aria-pressed="true"] { background: var(--gold); box-shadow: var(--shadow-sm); transform: translate(-1px, -1px); }
+.ck-chip i { width: 14px; height: 14px; flex-shrink: 0; border: 2px solid var(--ink); }
+.ck-chip canvas { height: 22px; width: auto; max-width: 30px; image-rendering: pixelated; image-rendering: crisp-edges; }
+
+.ck-input { width: 100%; padding: 8px; font: inherit; font-weight: 600; color: var(--ink); background: #fffdf7; border: 2px solid var(--ink); }
+
+.ck-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.ck-actions .pixel-btn { flex: 1 1 auto; }
+.ck-wide { width: 100%; padding: 12px; font-size: 1.1rem; touch-action: none; }
+
+.ck-meter { position: relative; height: 16px; background: var(--ink); border: 2px solid var(--ink); padding: 2px; }
+.ck-fill { height: 100%; width: 0; background: var(--lilac-light); }
+.ck-zone { position: absolute; top: 0; bottom: 0; left: 52%; width: 24%; background: rgba(95, 174, 90, 0.55); border-left: 2px solid var(--cream); border-right: 2px solid var(--cream); }
+.ck-meter .ck-fill { position: relative; z-index: 1; opacity: 0.9; }
+
+.ck-bubble { padding: 10px 12px; background: #fffdf7; border: 2px solid var(--ink); box-shadow: var(--shadow-sm); }
+.ck-bubble strong { font-family: var(--font-display); color: var(--lilac-dark); }
+.ck-bubble p { margin-top: 4px; font-size: 0.95rem; color: var(--ink); }
+
+.ck-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 4px; font-size: 0.88rem; font-weight: 600; }
+.ck-list .ok { color: #2f7a3a; }
+.ck-list .no { color: var(--crimson); }
+
+.ck-next { width: 100%; padding: 12px 16px; font-size: 1.15rem; }
+.ck-next[hidden] { display: none; }
+.ck-next:disabled { opacity: 0.45; cursor: not-allowed; }
+
+@media (max-width: 400px) {
+  .ck-container { padding-left: 8px; padding-right: 8px; }
+  .ck-chips { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); }
+}
+
+@media (max-width: 520px) {
+  .ck-chip,
+  .ck-input {
+    min-height: 44px;
+  }
+}

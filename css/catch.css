@@ -1,0 +1,223 @@
+/* ==========================================================================
+   DANIE'S ARCADE - Treat Catch Stylesheet (css/catch.css)
+   Mobile-first, 360px safe. The game canvas is 120x180 internal pixels,
+   scaled up crisply with image-rendering: pixelated.
+   ========================================================================== */
+
+.ct-container {
+  max-width: 520px;
+  padding-top: 12px;
+  padding-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ---------- HUD ---------- */
+.ct-hud {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  background-color: var(--cream);
+  border: var(--border-style);
+  box-shadow: var(--shadow-md);
+  padding: 8px 10px;
+}
+
+.ct-stat-pill {
+  background-color: var(--cream-dark);
+  border: 2px solid var(--ink);
+  padding: 4px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ct-stat-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.ct-stat-val {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Stage ---------- */
+.ct-stage {
+  position: relative;
+  margin: 0 auto;
+  width: max(220px, min(100%, 460px, calc((100vh - 200px) * 2 / 3)));
+  width: max(220px, min(100%, 460px, calc((100dvh - 200px) * 2 / 3)));
+  aspect-ratio: 2 / 3;
+  background-color: var(--ink);
+  border: var(--border-style);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ct-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.ct-pause-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 10;
+  padding: 4px 9px;
+  font-size: 0.8rem;
+}
+
+.ct-pause-btn[hidden] {
+  display: none;
+}
+
+/* ---------- Overlays ---------- */
+.ct-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  padding: 8px;
+  background-color: rgba(20, 14, 43, 0.86);
+  overflow-y: auto;
+  touch-action: pan-y;
+}
+
+.ct-overlay[hidden] {
+  display: none;
+}
+
+.ct-card {
+  width: 100%;
+  max-width: 340px;
+  margin: auto;
+  background-color: var(--cream);
+  border: var(--border-style);
+  box-shadow: var(--shadow-md);
+  padding: 12px 12px 14px;
+  text-align: center;
+}
+
+.ct-title {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  line-height: 1.1;
+  color: var(--ink);
+  margin: 6px 0 4px;
+}
+
+.ct-text {
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.ct-tip {
+  margin-top: 10px;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+
+.ct-menu-stats {
+  margin: 0 0 10px;
+}
+
+.ct-big-btn {
+  width: 100%;
+  padding: 10px 16px;
+  font-size: 1.15rem;
+}
+
+.ct-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.ct-actions .pixel-btn {
+  width: 100%;
+}
+
+.ct-card .stats-box {
+  text-align: left;
+  margin-top: 10px;
+  margin-bottom: 0;
+}
+
+/* ---------- Catcher picker ---------- */
+.ct-char-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 8px 0 12px;
+}
+
+.ct-char {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 2px 5px;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink);
+  background-color: var(--cream-dark);
+  border: 2px solid var(--ink);
+  cursor: pointer;
+  transition: transform 0.06s ease, box-shadow 0.06s ease;
+}
+
+.ct-char canvas {
+  width: 52px;
+  height: 52px;
+  background-color: var(--ink);
+  border: 2px solid var(--ink);
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.ct-char:hover {
+  background-color: #fffaf0;
+}
+
+.ct-char[aria-pressed="true"] {
+  background-color: var(--gold);
+  box-shadow: var(--shadow-sm);
+  transform: translate(-2px, -2px);
+}
+
+@media (max-width: 400px) {
+  .ct-container {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  .ct-char canvas {
+    width: 46px;
+    height: 46px;
+  }
+  .ct-title {
+    font-size: 1.55rem;
+  }
+}
