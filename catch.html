@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Treat Catch - Danie's Arcade</title>
+  <!-- Google Font: Pixelify Sans -->
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/catch.css" />
+  <link rel="stylesheet" href="css/android-fixes.css" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <meta name="theme-color" content="#24193c" />
+<link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js");});}</script>
+</head>
+<body data-player-select class="no-music-pad">
+  <!-- Shared Navigation Bar -->
+  <header id="shared-top-bar"></header>
+
+  <main class="arcade-container ct-container">
+    <!-- HUD: Score, Best, Combo, Level -->
+    <section class="ct-hud" aria-label="Game Status">
+      <div class="ct-stat-pill">
+        <span class="ct-stat-label">Score</span>
+        <span id="ct-score" class="ct-stat-val">0</span>
+      </div>
+      <div class="ct-stat-pill">
+        <span class="ct-stat-label">Best</span>
+        <span id="ct-best" class="ct-stat-val">0</span>
+      </div>
+      <div class="ct-stat-pill">
+        <span class="ct-stat-label">Combo</span>
+        <span id="ct-combo" class="ct-stat-val">0 · x1</span>
+      </div>
+      <div class="ct-stat-pill">
+        <span class="ct-stat-label">Level</span>
+        <span id="ct-level" class="ct-stat-val">1</span>
+      </div>
+    </section>
+
+    <!-- Game stage -->
+    <section class="ct-stage" id="ct-stage" aria-label="Treat Catch game area">
+      <canvas id="ct-canvas" class="ct-canvas" width="120" height="180"></canvas>
+
+      <button type="button" id="ct-pause-btn" class="pixel-btn pixel-btn--sm pixel-btn--lilac ct-pause-btn" aria-label="Pause" hidden>❚❚</button>
+
+      <!-- Start screen with catcher picker -->
+      <div id="ct-menu" class="ct-overlay" role="dialog" aria-labelledby="ct-menu-title">
+        <div class="ct-card">
+          <span class="hero-badge">Catch &amp; Dodge</span>
+          <h2 id="ct-menu-title" class="ct-title">Treat Catch</h2>
+          <p class="ct-text">Pick your catcher!</p>
+          <div id="ct-char-grid" class="ct-char-grid"></div>
+          <div class="stats-box ct-menu-stats">
+            <div class="stat-row">
+              <span class="stat-label">Best Score:</span>
+              <span id="ct-menu-best" class="stat-value">0</span>
+            </div>
+          </div>
+          <button type="button" id="ct-start-btn" class="pixel-btn pixel-btn--gold ct-big-btn">Start</button>
+          <p class="ct-tip">Drag, move the mouse, or use ← → keys.<br />Catch treats. Dodge bombs &amp; burnt toast!</p>
+        </div>
+      </div>
+
+      <!-- Pause -->
+      <div id="ct-pause" class="ct-overlay" role="dialog" aria-labelledby="ct-pause-title" hidden>
+        <div class="ct-card">
+          <h2 id="ct-pause-title" class="ct-title">Paused</h2>
+          <div class="ct-actions">
+            <button type="button" id="ct-resume-btn" class="pixel-btn pixel-btn--gold ct-big-btn">Resume</button>
+            <button type="button" id="ct-restart-btn" class="pixel-btn pixel-btn--lilac">Restart</button>
+            <a href="index.html" class="pixel-btn">Back to Menu</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game over -->
+      <div id="ct-over" class="ct-overlay" role="dialog" aria-labelledby="ct-over-title" hidden>
+        <div class="ct-card">
+          <span id="ct-over-badge" class="hero-badge">Out of Hearts</span>
+          <h2 id="ct-over-title" class="ct-title">Game Over!</h2>
+          <div class="stats-box">
+            <div class="stat-row"><span class="stat-label">Final Score:</span><span id="ct-over-score" class="stat-value">0</span></div>
+            <div class="stat-row"><span class="stat-label">Best Score:</span><span id="ct-over-best" class="stat-value">0</span></div>
+            <div class="stat-row"><span class="stat-label">Treats Caught:</span><span id="ct-over-caught" class="stat-value">0</span></div>
+            <div class="stat-row"><span class="stat-label">Best Combo:</span><span id="ct-over-combo" class="stat-value">0</span></div>
+            <div class="stat-row"><span class="stat-label">Level Reached:</span><span id="ct-over-level" class="stat-value">1</span></div>
+          </div>
+          <div class="ct-actions">
+            <button type="button" id="ct-again-btn" class="pixel-btn pixel-btn--gold ct-big-btn">Play Again</button>
+            <button type="button" id="ct-change-btn" class="pixel-btn pixel-btn--lilac">Change Catcher</button>
+            <a href="index.html" class="pixel-btn">Back to Menu</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/shared.js"></script>
+  <script src="js/catch.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Color by Number - Danie's Arcade</title>
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/colorbynumber.css" />
+  <link rel="stylesheet" href="css/android-fixes.css" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <meta name="theme-color" content="#24193c" />
+<link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js");});}</script>
+</head>
+<body data-player-select>
+  <header id="shared-top-bar"></header>
+
+  <main class="arcade-container cbn-container">
+    <section class="cbn-intro-panel" aria-labelledby="cbn-page-title">
+      <div class="cbn-intro-header">
+        <div>
+          <span class="hero-badge">PIXEL ART STUDIO</span>
+          <h1 id="cbn-page-title" class="cbn-page-title">Color by Number</h1>
+          <p class="cbn-subtitle">Choose a color number, then color the 64 × 64 pixels to reveal your picture.</p>
+        </div>
+        <div id="cbn-completion-summary" class="cbn-completion-summary" aria-live="polite">0 / 10 pictures colored</div>
+      </div>
+
+    </section>
+
+    <section id="cbn-gallery-screen" class="cbn-gallery-screen" aria-label="Picture selection">
+      <div id="cbn-gallery-status" class="cbn-gallery-status" role="status" aria-live="polite">Loading the picture list…</div>
+      <div id="cbn-level-grid" class="cbn-level-grid"></div>
+    </section>
+
+    <section id="cbn-game-screen" class="cbn-game-screen hidden" aria-label="Color by number puzzle">
+      <div class="cbn-game-header">
+        <button type="button" id="cbn-back-btn" class="pixel-btn pixel-btn--sm">← Pictures</button>
+        <div class="cbn-game-title-wrap">
+          <span id="cbn-picture-number" class="cbn-picture-number"></span>
+          <h2 id="cbn-picture-title" class="cbn-picture-title"></h2>
+        </div>
+        <div id="cbn-cell-count" class="cbn-cell-count">0 / 4,096</div>
+      </div>
+
+      <div class="cbn-progress-track" aria-hidden="true">
+        <div id="cbn-progress-fill" class="cbn-progress-fill"></div>
+      </div>
+
+      <p class="cbn-game-instruction">Pick a numbered color and color matching pixels. Use Fit to View to see the full picture, or zoom in for clearer numbers.</p>
+
+      <div class="cbn-play-layout">
+        <div class="cbn-board-column">
+          <div class="cbn-board-controls" role="group" aria-label="Pixel grid zoom">
+            <button type="button" id="cbn-zoom-out-btn" class="pixel-btn pixel-btn--sm" aria-label="Zoom out">−</button>
+            <span id="cbn-zoom-label" class="cbn-zoom-label">12×</span>
+            <button type="button" id="cbn-zoom-in-btn" class="pixel-btn pixel-btn--sm" aria-label="Zoom in">+</button>
+            <button type="button" id="cbn-fit-zoom-btn" class="pixel-btn pixel-btn--sm">Fit to View</button>
+            <button type="button" id="cbn-zoom-reset-btn" class="pixel-btn pixel-btn--sm pixel-btn--lilac">Reset zoom</button>
+            <button type="button" id="cbn-draw-mode-btn" class="pixel-btn pixel-btn--sm">Pan Grid</button>
+          </div>
+          <p class="cbn-board-hint">Drag across pixels to color them. Switch to Pan Grid to scroll the board.</p>
+          <p class="cbn-autosave-status">AUTO-SAVE ON · Each colored pixel is saved automatically.</p>
+          <div id="cbn-board-viewport" class="cbn-board-viewport" tabindex="0" aria-label="Scrollable pixel grid">
+            <canvas id="cbn-board" class="cbn-board" width="64" height="64" role="grid" tabindex="0" aria-label="64 by 64 color by number grid"></canvas>
+          </div>
+        </div>
+
+        <aside class="cbn-tools-panel" aria-label="Color palette and controls">
+          <h3>Color Palette</h3>
+          <p class="cbn-tools-hint">Choose a number, then tap pixels marked with that number.</p>
+          <div id="cbn-palette" class="cbn-palette" role="group" aria-label="Numbered colors"></div>
+          <p id="cbn-feedback" class="cbn-feedback" role="status" aria-live="polite">Select a color to begin.</p>
+          <button type="button" id="cbn-reset-btn" class="pixel-btn pixel-btn--sm pixel-btn--lilac">↻ Reset picture</button>
+        </aside>
+      </div>
+
+      <section id="cbn-finished-panel" class="cbn-finished-panel hidden" aria-live="polite">
+        <canvas id="cbn-revealed-image" class="cbn-revealed-image" width="64" height="64" aria-label="Completed 64 by 64 pixel picture"></canvas>
+        <div>
+          <h3>Picture complete!</h3>
+          <p>You colored every tile. Choose another picture or enjoy your pixel art.</p>
+          <button type="button" id="cbn-next-btn" class="pixel-btn pixel-btn--gold">Next Picture →</button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="js/shared.js"></script>
+  <script src="js/colorbynumber.js"></script>
+</body>
+</html>

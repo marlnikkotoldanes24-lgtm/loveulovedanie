@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secret Letter — Danie's Arcade</title>
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/letter.css" />
+  <link rel="stylesheet" href="css/android-fixes.css" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <meta name="theme-color" content="#24193c" />
+<link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js");});}</script>
+</head>
+<body class="no-music-pad allow-select">
+  <div class="night-sky"></div>
+
+  <!-- Top Arcade Bar -->
+  <header class="arcade-topbar">
+    <a href="index.html" class="pixel-btn back-btn">← ARCADE HUB</a>
+
+    <div class="title-cluster">
+      <span class="badge-tag">SECRET MODE</span>
+      <h1>FOR DANIE</h1>
+    </div>
+
+    <div class="controls-cluster">
+      <div class="profile-pill" id="profileDisplay">
+        <span>PLAYER:</span>
+        <select id="profileSelect" aria-label="Select Profile">
+          <option value="Danie">Danie</option>
+          <option value="Nikko">Nikko</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="letter-workspace" id="workspace">
+    <!-- Left: Cozy Pixel Stationery -->
+    <section class="stationery-panel">
+      <div class="stationery-header">
+        <span id="chapterIndicator">CHAPTER 1 OF 12</span>
+        <span id="wordProgressIndicator">0% UNLOCKED</span>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="overallProgressFill" style="width: 0%"></div>
+      </div>
+
+      <button class="pixel-btn letter-view-toggle hidden" id="letterViewToggle" type="button" aria-expanded="false">
+        SHOW FULL LETTER
+      </button>
+
+      <article class="letter-paper" id="letterPaper">
+        <!-- Wax Seal Intro Overlay -->
+        <div class="wax-seal-overlay" id="waxSealOverlay">
+          <p class="seal-subtext">A special letter is waiting inside...</p>
+          <button class="wax-seal-btn" id="breakSealBtn">
+            <span class="seal-heart">♥</span>
+            <span>OPEN LETTER</span>
+          </button>
+        </div>
+
+        <div class="letter-content" id="letterContent"></div>
+      </article>
+    </section>
+
+    <!-- Right: Mini-Game Unlock Panel -->
+    <aside class="puzzle-panel" id="puzzlePanel">
+      <div class="puzzle-header">
+        <div>
+          <span class="mini-label" id="miniGameType">MINI-GAME 1/12</span>
+          <h2 id="miniGameTitle">Starlight Words</h2>
+        </div>
+        <button class="pixel-btn hint-btn" id="hintBtn">★ HINT</button>
+      </div>
+
+      <p class="puzzle-instruction" id="puzzleInstruction">
+        Type each falling word before it reaches the bottom!
+      </p>
+
+      <div class="mini-status-bar">
+        <span id="miniGoalText">Words typed: 0 / 6</span>
+        <span id="miniSaveStatus" class="mini-save-status" aria-live="polite"></span>
+        <button class="pixel-btn small-btn" id="resetMiniBtn">↻ RESET</button>
+      </div>
+
+      <!-- Dynamic Mini-Game Canvas / Board -->
+      <div class="mini-stage" id="miniStage"></div>
+    </aside>
+  </main>
+
+  <!-- Grand Finale Keepsake View (Shown after Klimt Jigsaw finishes) -->
+  <section class="finale-keepsake hidden" id="finaleKeepsake">
+    <div class="finale-card">
+      <div class="finale-header">
+        <span class="badge-tag gold">★ KEEPSAKE UNLOCKED ★</span>
+        <h2>Every Word, Every Piece — For You, My Danie</h2>
+        <div class="finale-actions">
+          <button class="pixel-btn gold-btn" onclick="window.print()">🖨 SAVE / PRINT KEEPSAKE</button>
+          <button class="pixel-btn" id="replayJigsawBtn">↻ REPLAY FINAL PUZZLE</button>
+        </div>
+      </div>
+
+      <div class="finale-grid">
+        <div class="framed-art-box">
+          <img src="assets/finale-kiss.jpg" alt="Gustav Klimt Cross-Stitch Pixel Art" class="finale-art-img" />
+          <p class="art-caption">"Ikaw pa rin, love."</p>
+        </div>
+        <div class="full-letter-copy" id="fullLetterCopy"></div>
+      </div>
+    </div>
+  </section>
+
+  <audio id="bgSong" src="songs/song.mp3" loop preload="none"></audio>
+  <script src="js/letter.js"></script>
+</body>
+</html>

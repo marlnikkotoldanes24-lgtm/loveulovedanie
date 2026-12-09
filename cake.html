@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cake Bakery - Danie's Arcade</title>
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/cake.css" />
+  <link rel="stylesheet" href="css/android-fixes.css" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <meta name="theme-color" content="#24193c" />
+<link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js");});}</script>
+</head>
+<body data-player-select>
+  <header id="shared-top-bar"></header>
+
+  <main class="arcade-container ck-container">
+    <div class="ck-head">
+      <span id="ck-step" class="hero-badge">Step 1 of 8</span>
+      <p id="ck-order" class="ck-order"></p>
+    </div>
+
+    <section class="ck-stage" aria-label="Your cake">
+      <canvas id="ck-canvas" width="160" height="130"></canvas>
+    </section>
+
+    <section id="ck-panel" class="ck-panel" aria-live="polite"></section>
+
+    <button type="button" id="ck-next" class="pixel-btn pixel-btn--gold ck-next" hidden>Next step</button>
+  </main>
+
+  <script src="js/shared.js"></script>
+  <script src="js/cake.js"></script>
+</body>
+</html>
